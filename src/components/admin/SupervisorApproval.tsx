@@ -121,7 +121,7 @@ const SupervisorApproval: React.FC = () => {
   return (
     <div style={{ padding: "20px" }}>
       <h2 style={{ color: "#1a365d", marginBottom: "20px" }}>
-        ✅ Supervisor Approval for Log-Off Requests
+        Supervisor Approval for Log-Off Requests
       </h2>
       {requests.length === 0 ? (
         <div
@@ -135,7 +135,7 @@ const SupervisorApproval: React.FC = () => {
           }}
         >
           <p style={{ margin: 0, fontSize: "16px" }}>
-            📋 No pending log-off requests.
+            No pending log-off requests.
           </p>
         </div>
       ) : (
@@ -167,7 +167,7 @@ const SupervisorApproval: React.FC = () => {
                       fontSize: "18px",
                     }}
                   >
-                    👮‍♂️ {req.officerName}
+                    {req.officerName}
                   </h3>
                   <p
                     style={{
@@ -222,7 +222,7 @@ const SupervisorApproval: React.FC = () => {
                     gap: "8px",
                   }}
                 >
-                  ✅ Approve Log-Off
+                  Approve Log-Off
                 </button>
                 <button
                   onClick={() =>
@@ -242,7 +242,7 @@ const SupervisorApproval: React.FC = () => {
                     gap: "8px",
                   }}
                 >
-                  ❌ Deny Request
+                  Deny Request
                 </button>
               </div>
             </div>

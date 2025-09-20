@@ -189,7 +189,7 @@ const GeofenceAlerts: React.FC = () => {
           },
           body: JSON.stringify({
             to: supervisorData.phoneNumber,
-            message: `🚨 ${alert.officerName} left area. Access dashboard at http://${machineIP}:5173`,
+            message: `${alert.officerName} left area. Access dashboard at http://${machineIP}:5173`,
           }),
         });
 
@@ -240,19 +240,6 @@ const GeofenceAlerts: React.FC = () => {
         return "#10b981";
       default:
         return "#6b7280";
-    }
-  };
-
-  const getAlertIcon = (status: string) => {
-    switch (status) {
-      case "active":
-        return "🚨";
-      case "acknowledged":
-        return "⚠️";
-      case "resolved":
-        return "✅";
-      default:
-        return "❓";
     }
   };
 
@@ -352,7 +339,7 @@ const GeofenceAlerts: React.FC = () => {
                       color: getAlertColor(alert.status),
                     }}
                   >
-                    {getAlertIcon(alert.status)} Geofence Exit Alert
+                    Geofence Exit Alert
                   </h3>
                   <div style={{ fontSize: "16px", marginBottom: "10px" }}>
                     <strong>{alert.officerName}</strong> ({alert.officerRank})

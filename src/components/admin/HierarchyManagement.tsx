@@ -37,6 +37,8 @@ const HierarchyManagement: React.FC = () => {
     []
   );
   const [updating, setUpdating] = useState(false);
+  const [openRank, setOpenRank] = useState<string | null>(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     fetchOfficers();
@@ -76,7 +78,6 @@ const HierarchyManagement: React.FC = () => {
   const selectOfficer = (officer: Officer) => {
     setSelectedOfficer(officer);
 
-    // Find potential supervisors (officers with higher hierarchy level)
     const supervisors = officers.filter(
       (o) =>
         o.hierarchyLevel > officer.hierarchyLevel &&
@@ -95,7 +96,6 @@ const HierarchyManagement: React.FC = () => {
         supervisorId: supervisorId || null,
       });
 
-      // Update local state
       setOfficers((prev) =>
         prev.map((officer) =>
           officer.docId === selectedOfficer.docId
@@ -112,10 +112,6 @@ const HierarchyManagement: React.FC = () => {
     setUpdating(false);
   };
 
-  const getOfficersByRank = (rank: keyof typeof POLICE_RANKS) => {
-    return officers.filter((officer) => officer.rank === rank);
-  };
-
   const getSubordinates = (supervisorId: string) => {
     return officers.filter((officer) => officer.supervisorId === supervisorId);
   };
@@ -124,6 +120,18 @@ const HierarchyManagement: React.FC = () => {
     if (!supervisorId) return "No Supervisor";
     const supervisor = officers.find((o) => o.id === supervisorId);
     return supervisor ? `${supervisor.name} (${supervisor.rank})` : "Unknown";
+  };
+
+  const toggleRank = (rank: string) => {
+    setOpenRank(openRank === rank ? null : rank);
+  };
+
+  const filteredOfficers = officers.filter((officer) =>
+    officer.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const getOfficersByRank = (rank: keyof typeof POLICE_RANKS) => {
+    return filteredOfficers.filter((officer) => officer.rank === rank);
   };
 
   if (loading) {
@@ -141,7 +149,7 @@ const HierarchyManagement: React.FC = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          marginBottom: "30px",
+          marginBottom: "20px",
         }}
       >
         <h2>Police Hierarchy Management</h2>
@@ -151,46 +159,67 @@ const HierarchyManagement: React.FC = () => {
         </div>
       </div>
 
-      {/* Hierarchy Overview */}
+      <div style={{ marginBottom: "20px" }}>
+        <input
+          type="text"
+          placeholder="Search officers by name..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "12px",
+            borderRadius: "8px",
+            border: "1px solid #ccc",
+            fontSize: "16px",
+          }}
+        />
+      </div>
+
       <div style={{ marginBottom: "30px" }}>
-        <h3>Hierarchy Overview</h3>
-        <div style={{ display: "grid", gap: "20px" }}>
+        <div style={{ display: "grid", gap: "10px" }}>
           {Object.entries(POLICE_RANKS)
             .sort(([, a], [, b]) => b.level - a.level)
             .map(([rank, info]) => {
               const rankOfficers = getOfficersByRank(
                 rank as keyof typeof POLICE_RANKS
               );
+              const isOpen = openRank === rank || searchTerm.length > 0;
+
+              if (searchTerm.length > 0 && rankOfficers.length === 0) {
+                return null;
+              }
+
               return (
                 <div
                   key={rank}
                   style={{
                     backgroundColor: "white",
-                    border: `3px solid ${info.color}`,
-                    borderRadius: "10px",
-                    padding: "20px",
+                    border: `2px solid ${info.color}`,
+                    borderRadius: "8px",
+                    overflow: "hidden",
                   }}
                 >
                   <div
+                    onClick={() => toggleRank(rank)}
                     style={{
                       display: "flex",
                       justifyContent: "space-between",
                       alignItems: "center",
-                      marginBottom: "15px",
+                      padding: "15px 20px",
+                      cursor: "pointer",
+                      backgroundColor: isOpen ? info.color : "transparent",
+                      color: isOpen ? "white" : info.color,
+                      transition: "all 0.3s",
                     }}
                   >
-                    <h4
-                      style={{
-                        margin: 0,
-                        color: info.color,
-                        fontSize: "18px",
-                      }}
-                    >
+                    <h4 style={{ margin: 0, fontSize: "18px" }}>
                       {rank} - {info.name}
                     </h4>
                     <span
                       style={{
-                        backgroundColor: info.color,
+                        backgroundColor: isOpen
+                          ? "rgba(255, 255, 255, 0.2)"
+                          : info.color,
                         color: "white",
                         padding: "5px 12px",
                         borderRadius: "20px",
@@ -198,76 +227,76 @@ const HierarchyManagement: React.FC = () => {
                         fontWeight: "bold",
                       }}
                     >
-                      {rankOfficers.length} Officers
+                      {rankOfficers.length} Officers {isOpen ? "▲" : "▼"}
                     </span>
                   </div>
 
-                  {rankOfficers.length > 0 ? (
-                    <div style={{ display: "grid", gap: "10px" }}>
-                      {rankOfficers.map((officer) => (
-                        <div
-                          key={officer.id}
-                          style={{
-                            backgroundColor: "#f8f9fa",
-                            padding: "12px",
-                            borderRadius: "6px",
-                            border: "1px solid #e9ecef",
-                            cursor: "pointer",
-                            transition: "all 0.2s",
-                          }}
-                          onClick={() => selectOfficer(officer)}
-                          onMouseOver={(e) => {
-                            e.currentTarget.style.backgroundColor = "#e9ecef";
-                            e.currentTarget.style.transform =
-                              "translateY(-1px)";
-                          }}
-                          onMouseOut={(e) => {
-                            e.currentTarget.style.backgroundColor = "#f8f9fa";
-                            e.currentTarget.style.transform = "translateY(0)";
-                          }}
-                        >
-                          <div
-                            style={{
-                              display: "flex",
-                              justifyContent: "space-between",
-                              alignItems: "center",
-                            }}
-                          >
-                            <div>
-                              <strong>{officer.name}</strong> (ID: {officer.id})
-                              <br />
-                              <small style={{ color: "#666" }}>
-                                Supervisor:{" "}
-                                {getSupervisorName(officer.supervisorId)}
-                              </small>
-                            </div>
-                            <div style={{ textAlign: "right" }}>
+                  {isOpen && (
+                    <div style={{ padding: "20px" }}>
+                      {rankOfficers.length > 0 ? (
+                        <div style={{ display: "grid", gap: "10px" }}>
+                          {rankOfficers.map((officer) => (
+                            <div
+                              key={officer.id}
+                              style={{
+                                backgroundColor: "#f8f9fa",
+                                padding: "12px",
+                                borderRadius: "6px",
+                                border: "1px solid #e9ecef",
+                                cursor: "pointer",
+                                transition: "all 0.2s",
+                              }}
+                              onClick={() => selectOfficer(officer)}
+                            >
                               <div
                                 style={{
-                                  width: "10px",
-                                  height: "10px",
-                                  borderRadius: "50%",
-                                  backgroundColor: officer.isActive
-                                    ? "#10b981"
-                                    : "#ef4444",
-                                  margin: "0 0 5px auto",
+                                  display: "flex",
+                                  justifyContent: "space-between",
+                                  alignItems: "center",
                                 }}
-                              />
-                              <small style={{ color: "#666" }}>
-                                {getSubordinates(officer.id).length}{" "}
-                                subordinates
-                              </small>
+                              >
+                                <div>
+                                  <strong>{officer.name}</strong> (ID:{" "}
+                                  {officer.id})
+                                  <br />
+                                  <small style={{ color: "#666" }}>
+                                    Supervisor:{" "}
+                                    {getSupervisorName(officer.supervisorId)}
+                                  </small>
+                                </div>
+                                <div style={{ textAlign: "right" }}>
+                                  <div
+                                    style={{
+                                      width: "10px",
+                                      height: "10px",
+                                      borderRadius: "50%",
+                                      backgroundColor: officer.isActive
+                                        ? "#10b981"
+                                        : "#ef4444",
+                                      margin: "0 0 5px auto",
+                                    }}
+                                  />
+                                  <small style={{ color: "#666" }}>
+                                    {getSubordinates(officer.id).length}{" "}
+                                    subordinates
+                                  </small>
+                                </div>
+                              </div>
                             </div>
-                          </div>
+                          ))}
                         </div>
-                      ))}
+                      ) : (
+                        <p
+                          style={{
+                            color: "#666",
+                            fontStyle: "italic",
+                            margin: 0,
+                          }}
+                        >
+                          No officers in this rank
+                        </p>
+                      )}
                     </div>
-                  ) : (
-                    <p
-                      style={{ color: "#666", fontStyle: "italic", margin: 0 }}
-                    >
-                      No officers in this rank
-                    </p>
                   )}
                 </div>
               );
@@ -275,7 +304,6 @@ const HierarchyManagement: React.FC = () => {
         </div>
       </div>
 
-      {/* Hierarchy Assignment Modal */}
       {selectedOfficer && (
         <div
           style={{
@@ -336,14 +364,6 @@ const HierarchyManagement: React.FC = () => {
                         cursor: "pointer",
                         textAlign: "left",
                         transition: "all 0.2s",
-                      }}
-                      onMouseOver={(e) => {
-                        e.currentTarget.style.backgroundColor = "#e3f2fd";
-                        e.currentTarget.style.borderColor = "#2196f3";
-                      }}
-                      onMouseOut={(e) => {
-                        e.currentTarget.style.backgroundColor = "white";
-                        e.currentTarget.style.borderColor = "#ddd";
                       }}
                     >
                       <strong>{supervisor.name}</strong> ({supervisor.rank})

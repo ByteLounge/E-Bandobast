@@ -1,70 +1,83 @@
-# React + TypeScript + Vite
+# Goa Police Officer Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a comprehensive web application designed for the Goa Police Department to efficiently manage and monitor its officers. The system provides a real-time monitoring solution with features for roster management, deployment planning, and secure access for different user roles.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Admin Features
 
-## Expanding the ESLint configuration
+*   **Admin Dashboard:** A central hub for administrators to oversee all operations.
+*   **Real-time Officer Monitoring:** Track the live location of on-duty officers.
+*   **Roster Management:** Easily upload and manage officer schedules.
+*   **Deployment Plan:** Create and manage deployment strategies for officers.
+*   **Geofence Alerts:** Set up geographical boundaries and receive alerts when officers enter or exit them.
+*   **Hierarchy Management:** Manage the organizational structure of the police force.
+*   **Supervisor Approval:** A workflow for supervisors to approve officer-related requests.
+*   **Secure Authentication:** Secure login portal for administrators.
+*   **SMS Integration:** Send notifications and alerts to officers via SMS.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Officer Features
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+*   **Officer View:** A dedicated interface for officers to view their assignments and other relevant information.
+*   **Secure Login:** Officers can log in securely to access their information.
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+*   **Frontend:** React, TypeScript, Vite
+*   **Backend:** Node.js, Express
+*   **Database & Auth:** Firebase (Authentication, Data Connect)
+*   **SMS Service:** Termii
+*   **Deployment Environment:** Configured for Project IDX
+
+## Getting Started
+
+Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
+
+### Prerequisites
+
+*   [Node.js](https://nodejs.org/) (v20 or higher)
+*   [npm](https://www.npmjs.com/) (comes with Node.js)
+*   A [Firebase](https://firebase.google.com/) project
+*   A [Termii](https://termii.com/) account for SMS services
+
+### Installation
+
+1.  **Clone the repository:**
+    ```sh
+    git clone <repository-url>
+    cd <repository-directory>
+    ```
+
+2.  **Install dependencies:**
+    ```sh
+    npm install
+    ```
+
+3.  **Configure Firebase:**
+    *   Rename or copy `src/firebaseConfig.example.ts` to `src/firebaseConfig.ts`.
+    *   Open `src/firebaseConfig.ts` and replace the placeholder configuration with your actual Firebase project credentials.
+
+4.  **Configure Backend Services:**
+    *   You will need to set up your API keys and environment variables for backend services like Termii SMS. This is typically done in a `.env` file at the root of the project or directly in your deployment environment. Create a `.env` file and add the following:
+
+    ```
+    TERmii_API_KEY=your_termii_api_key
+    ```
+    *   Ensure the backend server code in `server.cjs` and `api/sms-service.js` is correctly configured to use these variables.
+
+## Running the Project
+
+To start the development server, run the following command:
+
+```sh
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+This will start the Vite development server, and you can access the application in your browser, typically at `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Available Scripts
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-# gp-op-app
+*   `npm run dev`: Starts the development server.
+*   `npm run build`: Builds the application for production.
+*   `npm run lint`: Lints the source code.
+*   `npm run preview`: Serves the production build locally.

@@ -229,7 +229,7 @@ const AdminLogin: React.FC = () => {
             textAlign: "center",
           }}
         >
-          🔒 This portal is secured and monitored. Unauthorized access is
+           This portal is secured and monitored. Unauthorized access is
           prohibited.
         </div>
       </div>

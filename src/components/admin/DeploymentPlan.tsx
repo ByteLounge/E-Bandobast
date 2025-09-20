@@ -247,6 +247,7 @@ const DeploymentPlan: React.FC = () => {
 
       return true;
     } catch (error) {
+      console.error("SMS sending error:", error);
       return false;
     }
   };
