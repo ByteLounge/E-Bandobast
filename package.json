@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:sms": "node server.cjs",
+    "dev:sms": "node api/sms-service.js",
     "dev:all": "concurrently \"npm run dev\" \"npm run dev:sms\"",
     "test:sms": "node test-sms.js",
     "build": "tsc -b && vite build",
