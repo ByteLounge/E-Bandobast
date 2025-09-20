@@ -1,4 +1,4 @@
-# Goa Police Officer Management System
+# E-Bandobast
 
 This is a comprehensive web application designed for the Goa Police Department to efficiently manage and monitor its officers. The system provides a real-time monitoring solution with features for roster management, deployment planning, and secure access for different user roles.
 
