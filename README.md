@@ -83,3 +83,17 @@ This will start the Vite development server, and you can access the application 
 *   `npm run build`: Builds the application for production.
 *   `npm run lint`: Lints the source code.
 *   `npm run preview`: Serves the production build locally.
+
+## UI
+
+<img width="1359" height="909" alt="Screenshot 2025-09-20 231011" src="https://github.com/user-attachments/assets/6920801c-464a-44ca-b92c-3fa13241949e" />
+<img width="1919" height="915" alt="Screenshot 2025-09-20 231052" src="https://github.com/user-attachments/assets/e62ba0dd-ae92-48e6-9fb7-f2704c678a26" />
+<img width="1917" height="903" alt="Screenshot 2025-09-20 231107" src="https://github.com/user-attachments/assets/ab05abfb-b537-4ec5-8703-afe8f32409d6" />
+<img width="1919" height="913" alt="Screenshot 2025-09-20 231119" src="https://github.com/user-attachments/assets/1dc3b37b-1be8-4603-8708-2cca7a50a5e8" />
+<img width="1919" height="909" alt="Screenshot 2025-09-20 231131" src="https://github.com/user-attachments/assets/7a25cf28-7777-4650-b8e6-3a61f79b70ca" />
+<img width="1919" height="909" alt="Screenshot 2025-09-20 231142" src="https://github.com/user-attachments/assets/f3c1f4e3-8742-4afe-a861-d86150ce12c9" />
+<img width="1919" height="911" alt="Screenshot 2025-09-20 231152" src="https://github.com/user-attachments/assets/b12736b9-ca53-43af-afd9-5897f028faf8" />
+<img width="1155" height="839" alt="Screenshot 2025-09-20 231326" src="https://github.com/user-attachments/assets/7de2890b-4938-474b-925e-11123dec373a" />
+<img width="1912" height="904" alt="Screenshot 2025-09-20 231414" src="https://github.com/user-attachments/assets/9a9efce4-67fa-4ad8-bb0d-19e0ef37a3d1" />
+
+
