@@ -26,7 +26,7 @@ This is a comprehensive web application designed for the Goa Police Department t
 *   **Frontend:** React, TypeScript, Vite
 *   **Backend:** Node.js, Express
 *   **Database & Auth:** Firebase (Authentication, Data Connect)
-*   **SMS Service:** Termii
+*   **SMS Service:** Twilio
 *   **Deployment Environment:** Configured for Project IDX
 
 ## Getting Started
@@ -38,7 +38,7 @@ Follow these instructions to get a copy of the project up and running on your lo
 *   [Node.js](https://nodejs.org/) (v20 or higher)
 *   [npm](https://www.npmjs.com/) (comes with Node.js)
 *   A [Firebase](https://firebase.google.com/) project
-*   A [Termii](https://termii.com/) account for SMS services
+*   A [Twilio](https://www.twilio.com/) account for SMS services
 
 ### Installation
 
@@ -58,10 +58,12 @@ Follow these instructions to get a copy of the project up and running on your lo
     *   Open `src/firebaseConfig.ts` and replace the placeholder configuration with your actual Firebase project credentials.
 
 4.  **Configure Backend Services:**
-    *   You will need to set up your API keys and environment variables for backend services like Termii SMS. This is typically done in a `.env` file at the root of the project or directly in your deployment environment. Create a `.env` file and add the following:
+    *   You will need to set up your API keys and environment variables for backend services like Twilio SMS. This is typically done in a `.env` file at the root of the project or directly in your deployment environment. Create a `.env` file and add the following:
 
     ```
-    TERmii_API_KEY=your_termii_api_key
+    TWILIO_ACCOUNT_SID=your_twilio_account_sid
+    TWILIO_AUTH_TOKEN=your_twilio_auth_token
+    TWILIO_PHONE_NUMBER=your_twilio_phone_number
     ```
     *   Ensure the backend server code in `server.cjs` and `api/sms-service.js` is correctly configured to use these variables.
 
